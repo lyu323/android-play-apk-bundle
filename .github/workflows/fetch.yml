@@ -1,0 +1,57 @@
+name: fetch-official-apks
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download official release APKs
+        run: |
+          set -e
+          mkdir -p apk
+          cat > /tmp/list.txt <<'LISTEOF'
+https://github.com/tiann/iDroid/releases/download/v0.9/iDroid-v0.9.apk|iDroid-v0.9.apk|49f8665ef99dd0d9f5d407e0a7d55725eb0d819b5b9f0d488eff7c5fd57e9a4b
+https://github.com/ravindu644/Droidspaces-OSS/releases/download/v7.5.0/Droidspaces-universal-v7.5.0.apk|Droidspaces-universal-v7.5.0.apk|403a1918b0e4d57709a1925be376f989e93f0595c70e01080a80b476bcfa69f8
+https://github.com/akane599/AkaTerminal/releases/download/v2.2.2/AkaTerminal-v2.2.2.apk|AkaTerminal-v2.2.2.apk|3f7a45f66c3fd6afc7d342f928f8c4f25e0b1582fb8a25227e7a0c06cc74727b
+https://github.com/daryan044/tessera-linux/releases/download/v0.9.0/tessera-v0.9.0.apk|tessera-v0.9.0.apk|8d64398a9611c440f071765623e166bc0c2acb29d1bfc965dc60cb3b569d4d9f
+https://github.com/ersinkoc/phonebox/releases/download/v0.11.6/PhoneBox-0.11.6.apk|PhoneBox-0.11.6.apk|ec06d7f395c13193d079a3900a2c54e3fc174db7da01258ae4150c69df18d434
+https://github.com/aenu1/aps3e/releases/download/2.44/2.44.apk|aPS3e-2.44.apk|316f1cdabbda24b3e809a44476548522816a6c50ac1c5f5d4322c27728dfc549
+https://github.com/Swordfish90/Lemuroid/releases/download/1.17.0/lemuroid-app-free-dynamic-release.apk|lemuroid-app-free-dynamic-release.apk|d44cfa0cdc3e43fd91df97f625938366ccef9793b06a80b9e6fad97a6cd88e51
+https://github.com/niki914/zafiro/releases/download/v22-2.2.0/zafiro-release.apk|Zafiro-v22-2.2.0.apk|107049bbeec802bb26f4d7a3e08e345ec20380b8b6c8394bf9c9bebd1f355c2f
+https://github.com/yunqinglt/PosEdMCP/releases/download/v1.1.14/PosEdMCP-1.1.14.apk|PosEdMCP-1.1.14.apk|2d1b95dc805c06e69f5db8b886ba859213bdce6db5a0ef5fa355de6e6b44dc60
+https://github.com/agupta07505/SmartIsland/releases/download/v7.9.2/SmartIsland-v7.9.2.apk|SmartIsland-v7.9.2.apk|9b2ef8370af28b21df1b03b56f3686edc22360e787f19dc43ba9c0143768adc7
+https://github.com/Galaxy-rio/GraceLauncher/releases/download/v1.3.1/GraceLauncher_1.3.1.apk|GraceLauncher_1.3.1.apk|db09d9b396a166b67c00e164e34acd32a97c0441f2b0f791b126ca96cfbdacaf
+https://github.com/bijay085/NothingLab/releases/download/v0.3/NothingLab-v0.3.apk|NothingLab-v0.3.apk|c8f40db803229f9a87132c7b741b6aae105921a5a7a23f85c9ce41c0fc35e82c
+https://github.com/LaraSQP/98-percent/releases/download/v1.07/98percent.1.07.apk|98percent.1.07.apk|7c9ec1e34d4bf9c8a719abacaf4bafdb892ef1dcf3341fff283a6d9288fe1249
+https://github.com/Mahmud0808/TeleDrive/releases/download/v1.8.1/TeleDrive-1.8.1-arm64-v8a-release.apk|TeleDrive-1.8.1-arm64-v8a-release.apk|43c7391b27987e84ec07f233c88fcf160588e26f0870b9040637218341b8bd4d
+https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/SukiSU_Nova_v3.0.0_35000-arm64-v8a-release.apk|SukiSU_Nova_v3.0.0_35000-arm64-v8a-release.apk|1202adb835a64d8b3df703da7884a2966f8728c131cffb29fb5f48d31d81ac85
+https://github.com/orailnoor/DroidDesk/releases/download/v1.3.1/DroidDesk-v1.3.1.apk|DroidDesk-v1.3.1.apk|a2ff81c07883c8bd57a5560827b373da3055817b2f7ba3cfd1825c4d92d97e9e
+https://github.com/textbee/textbee/releases/download/v2.11.0/textbee.dev.v2.11.0.apk|textbee.dev.v2.11.0.apk|21488624fbe8c889b90fcacdcccb6d99ee913aada09a9f3c3d80c4f1f1843fff
+https://github.com/Haoyu-UT/sesame-root/releases/download/diting-5.10-r12/Sesame-r12-arm64-debug.apk|Sesame-r12-arm64-debug.apk|041b1a194d4f12402384de5c814ef3e8f30bfb8f844d3d7ee8dec2ec1a23d658
+https://github.com/ColdP/HyperChanger/releases/download/v1.2.3/HyperChanger-v1.2.3.apk|HyperChanger-v1.2.3.apk|8b2e273fa6863c3639e76a946b508802d912914a56e11a296d6cf50e37ee7c5c
+https://github.com/RamazanKara/nightjar/releases/download/v7.9.4/nightjar-7.9.4.apk|nightjar-7.9.4.apk|8126e036a27b872c350f8fc5b7eb25278a7adad5c1bf785bffdc68716b73178f
+https://github.com/nano-muse/nanoMuse/releases/download/v1.0.11/nanoMuse-1.0.11-arm64.apk|nanoMuse-1.0.11-arm64.apk|a3b04ff70b276740c8273ee7f263e39bebf70196d81ff33f25edc657d93fdf07
+LISTEOF
+          : > apk/DOWNLOAD_REPORT.txt
+          while IFS='|' read -r url fn sha; do
+            [ -z "$url" ] && continue
+            echo "=== $fn ($url)"
+            if curl -fL --retry 3 --retry-delay 2 --connect-timeout 20 --max-time 900 -sS -o "apk/$fn" "$url"; then
+              if [ "$sha" != "-" ]; then
+                if echo "$sha  apk/$fn" | sha256sum -c -; then echo "OK $fn" >> apk/DOWNLOAD_REPORT.txt
+                else echo "SHA_MISMATCH $fn" >> apk/DOWNLOAD_REPORT.txt; rm -f "apk/$fn"; fi
+              else echo "OK_NOSHA $fn" >> apk/DOWNLOAD_REPORT.txt; fi
+            else echo "DOWNLOAD_FAIL $fn" >> apk/DOWNLOAD_REPORT.txt; fi
+          done < /tmp/list.txt
+          (cd apk && sha256sum *.apk > SHA256SUMS.txt)
+          cat apk/DOWNLOAD_REPORT.txt
+      - name: Commit and push
+        run: |
+          git config user.name lyu323
+          git config user.email lyu323@users.noreply.github.com
+          git add apk
+          git commit -m "mirror official release APKs" || true
+          git push
