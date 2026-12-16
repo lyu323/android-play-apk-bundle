@@ -1,6 +1,10 @@
 name: fetch-official-apks
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "apk/**"
 permissions:
   contents: write
 jobs:
